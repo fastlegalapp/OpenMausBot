@@ -367,7 +367,7 @@ describe("the move MCP a Bot in Grok Bot talks to", () => {
     expect(await read()).toEqual({ refused: false, text: '"From an outside agent: Draft" is being worked on. On it: Naav, Scout. Call task_status again; wait_seconds up to 25 holds the answer until something changes.' });
     expect((await read({ wait_seconds: 10 })).text).toBe('"From an outside agent: Draft" is waiting for the person. Naav asks: May I post it to the blog? Only the person can answer, and they answer in Naav: tell them to open Naav. Then call task_status again. On it: Naav, Scout.');
     const done = (await read({ wait_seconds: 900 })).text;
-    expect(done).toMatch(/^"From an outside agent: Draft" is done\. On it: MausBot, Scout\.\n\nResult:\nPosted\. x+$/);
+    expect(done).toMatch(/^"From an outside agent: Draft" is done\. On it: Naav, Scout\.\n\nResult:\nPosted\. x+$/);
     expect(done.split("Result:\n")[1]).toHaveLength(4_000);
     expect((await read({ wait_seconds: -3 })).text).toContain("Naav gave no reply text");
     expect((await read({ wait_seconds: "soon" })).text).toBe("\"From an outside agent: Draft\" failed: Naav's engine stopped unexpectedly On it: Naav, Scout. The person can open it in Naav, or you can hand it off again.");

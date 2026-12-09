@@ -85,7 +85,7 @@ describe("the stop: one record, one line, and nothing piling up when a service r
     const stop = readRegistryStop(dir)!;
     expect([stop.reason, stop.gap, stop.choices]).toEqual(["newer_generation", 7, ["keep-rows"]]);
     expect(lines).toHaveLength(1);
-    expect(lines[0]).toMatch(/^OpenMausBot startup failed: the conversation database is 7 changes behind/);
+    expect(lines[0]).toMatch(/^Naav startup failed: the conversation database is 7 changes behind/);
     expect(lines[0]).toContain("openmausbot doctor --data --recover registry-keep-rows");
     expect(lines[0], "nothing saves copies before the flip release, so restoring one is not offered").not.toContain("restore-copy");
     expect(lines[0]).toContain("moved aside in the data folder, never deleted");

@@ -192,7 +192,7 @@ describe("a new Cloud the person's own bots came to", () => {
     fh.arrived();
     fh.tick();
     fh.stop();
-    expect(s.texts()[0]).toMatch(/^Hi! I'm MausBot/u);
+    expect(s.texts()[0]).toMatch(/^Hi! I'm Naav/u);
     expect(fh.health()!.ms.movedIn).toBeUndefined();
   });
 
@@ -206,7 +206,7 @@ describe("a new Cloud the person's own bots came to", () => {
     fh.arrived();
     fh.tick();
     fh.stop();
-    expect(s.texts()[0]).toMatch(/^Hi! I'm MausBot/u);
+    expect(s.texts()[0]).toMatch(/^Hi! I'm Naav/u);
     expect(fh.health()!.ms.movedIn).toBeUndefined();
   });
 
@@ -224,8 +224,8 @@ describe("a new Cloud the person's own bots came to", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(s.store.messagesFor(arrived.threadId)).toEqual([]);
     expect(fh.prompt(arrived.id, arrived.threadId)).toBe("");
-    // The computer's own MausBot is no news in the greeting: it stays as it was, and no inbox offer comes.
-    expect(s.texts()[0]).toMatch(/^Hi! I'm MausBot/u);
+    // The computer's own Naav is no news in the greeting: it stays as it was, and no inbox offer comes.
+    expect(s.texts()[0]).toMatch(/^Hi! I'm Naav/u);
     expect(fh.health()!.ms.movedIn).toBe(0);
     fh.stop();
   });
