@@ -74,8 +74,8 @@ test("desktop entry and Windows shortcut carry the link, quoted executable and i
   assert.match(entry, /^Icon=\/home\/u\/\.local\/share\/icons\/mausbot-apps\/i\.png$/m);
   assert.match(entry, /^X-OpenMausBot-LocalApp=la_notes00000000000$/m);
   assert.match(entry, /^Terminal=false$/m);
-  assert.deepEqual(windowsShortcut({ id: L("notes"), name: "Notes", executable: "C:\\P\\OpenMausBot.exe", iconPath: "C:\\i.ico" }), {
-    target: "C:\\P\\OpenMausBot.exe", args: launcherLink(L("notes")), description: "Notes", icon: "C:\\i.ico", iconIndex: 0, appUserModelId: windowsAppUserModelId(L("notes")),
+  assert.deepEqual(windowsShortcut({ id: L("notes"), name: "Notes", executable: "C:\\P\\Naav.exe", iconPath: "C:\\i.ico" }), {
+    target: "C:\\P\\Naav.exe", args: launcherLink(L("notes")), description: "Notes", icon: "C:\\i.ico", iconIndex: 0, appUserModelId: windowsAppUserModelId(L("notes")),
   });
   assert.equal(windowsWindowDetails({ id: L("notes"), name: "Notes", executable: "C:\\P\\O.exe" }).relaunchCommand, `"C:\\P\\O.exe" ${launcherLink(L("notes"))}`);
 });
@@ -206,7 +206,7 @@ test("refusals: unavailable when off, a bad id, and an unreadable list starts ag
   assert.equal(createAppInstaller({ platform: "win32", path: path.win32, home: "C:\\h", userData: "C:\\d", appData: "C:\\a", fs, executable: "C:\\x.exe" }).available(), false);
 });
 
-test("Windows: a Start menu shortcut to MausBot's executable with the link, its own taskbar id and icon", async () => {
+test("Windows: a Start menu shortcut to Naav's executable with the link, its own taskbar id and icon", async () => {
   const { fs, shortcuts, installer, dir, options } = windows({ makeDesktop: true });
   const result = await installer.installApp({ id: L("notes"), name: "Notes", iconPng: PNG });
   assert.equal(result.app.path, `${dir}\\Notes.lnk`);
@@ -242,13 +242,13 @@ test("Windows: a Start menu shortcut to MausBot's executable with the link, its 
   for (const f of fs.files()) assert.ok(f.startsWith(`${dir}\\`) || f.startsWith("C:\\Users\\u\\AppData\\Roaming\\OpenMausBot\\app-install\\"), f);
 });
 
-test("Windows: shortcuts follow MausBot's executable when it moved", async () => {
+test("Windows: shortcuts follow Naav's executable when it moved", async () => {
   const first = windows();
   await first.installer.installApp({ id: L("notes"), name: "Notes" });
-  const moved = createAppInstaller({ ...first.options, executable: "D:\\OpenMausBot\\OpenMausBot.exe" });
+  const moved = createAppInstaller({ ...first.options, executable: "D:\\OpenMausBot\\Naav.exe" });
   assert.deepEqual(await moved.refreshTargets(), [L("notes")]);
   assert.deepEqual(first.shortcuts.at(-1).slice(0, 2), [`${first.dir}\\Notes.lnk`, "replace"]);
-  assert.equal(first.shortcuts.at(-1)[2].target, "D:\\OpenMausBot\\OpenMausBot.exe");
+  assert.equal(first.shortcuts.at(-1)[2].target, "D:\\OpenMausBot\\Naav.exe");
   assert.deepEqual(await moved.refreshTargets(), []);
 });
 
@@ -257,7 +257,7 @@ test("Linux: a desktop entry and an icon, refusing an entry it did not write", a
   const result = await installer.installApp({ id: L("notes"), name: "Notes" });
   assert.equal(result.app.path, `${dir}/mausbot-app-${L("notes")}.desktop`);
   const entry = fs.text(`${dir}/mausbot-app-${L("notes")}.desktop`);
-  assert.match(entry, /^Exec="\/home\/u\/Apps\/OpenMausBot\.AppImage" "openmausbot:\/\/app\/la_notes00000000000\?window=1"$/m);
+  assert.match(entry, /^Exec="\/home\/u\/Apps\/Naav\.AppImage" "openmausbot:\/\/app\/la_notes00000000000\?window=1"$/m);
   const icon = /^Icon=(.+)$/m.exec(entry)[1];
   assert.match(icon, /^\/home\/u\/\.local\/share\/icons\/mausbot-apps\/mausbot-app-[0-9a-f]{16}\.png$/);
   assert.ok(pngSize(fs.entries.get(icon).data));
@@ -268,9 +268,9 @@ test("Linux: a desktop entry and an icon, refusing an entry it did not write", a
   assert.deepEqual(await installer.installApp({ id: L("theirs"), name: "X" }), { ok: false, reason: "taken" });
   assert.equal(fs.text(`${dir}/mausbot-app-${L("theirs")}.desktop`), "[Desktop Entry]\nName=Theirs\n");
 
-  const moved = createAppInstaller({ ...options, executable: "/opt/OpenMausBot/openmausbot" });
+  const moved = createAppInstaller({ ...options, executable: "/opt/Naav/openmausbot" });
   assert.deepEqual(await moved.refreshTargets(), [L("notes")]);
-  assert.match(fs.text(`${dir}/mausbot-app-${L("notes")}.desktop`), /^Exec="\/opt\/OpenMausBot\/openmausbot" "openmausbot:\/\/app\/la_notes00000000000\?window=1"$/m);
+  assert.match(fs.text(`${dir}/mausbot-app-${L("notes")}.desktop`), /^Exec="\/opt\/Naav\/openmausbot" "openmausbot:\/\/app\/la_notes00000000000\?window=1"$/m);
 
   assert.deepEqual(await installer.uninstallApp(L("notes")), { ok: true, removed: true });
   assert.equal(fs.entries.has(`${dir}/mausbot-app-${L("notes")}.desktop`), false);
@@ -332,7 +332,7 @@ test("Windows: an installed app's own window takes its launcher's taskbar detail
   const details = await installer.windowDetails(L("notes"));
   assert.equal(details.appId, windowsAppUserModelId(L("notes")));
   assert.equal(details.relaunchDisplayName, "Notes");
-  assert.match(details.relaunchCommand, new RegExp(`OpenMausBot\\.exe" openmausbot://app/${L("notes")}\\?window=1$`));
+  assert.match(details.relaunchCommand, new RegExp(`Naav\\.exe" openmausbot://app/${L("notes")}\\?window=1$`));
   assert.match(details.appIconPath, /\.ico$/);
   assert.equal(await installer.windowDetails("../x"), null);
   assert.equal(await linux().installer.windowDetails(L("notes")), null);

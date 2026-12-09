@@ -63,7 +63,7 @@ async function login(sdk: SdkModule, directory: string | undefined): Promise<voi
   await sdk.Cursor.auth.login({
     store,
     openBrowser: false,
-    apiKeyName: "OpenMausBot",
+    apiKeyName: "Naav",
     onLoginUrl: (url: string) => { process.stdout.write(`${LOGIN_LINK_PREFIX}${url}\n`); },
   });
   process.stdout.write("Signed in.\n");
@@ -92,7 +92,7 @@ async function serve(sdk: SdkModule, options: { sandbox: boolean; autoReview: bo
             sessionCapabilities: { close: {} },
             _meta: { "grokBuild.steer": true },
           },
-          authMethods: [{ id: "openmausbot-key", name: "OpenMausBot", description: "The key OpenMausBot holds for this Grok Build account." }],
+          authMethods: [{ id: "openmausbot-key", name: "Naav", description: "The key Naav holds for this Grok Build account." }],
         };
       case "authenticate":
         host.authenticate(params?._meta?.apiKey);

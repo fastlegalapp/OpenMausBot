@@ -222,7 +222,7 @@ describe("computerPrompt", () => {
   it("distinguishes background window control from foreground desktop input", () => {
     const prompt = computerPrompt("local");
     expect(prompt).toContain("background delivery");
-    expect(prompt).toContain("do not bring OpenMausBot");
+    expect(prompt).toContain("do not bring Naav");
     expect(prompt).toContain("dedicated browser tools");
     expect(prompt).toContain("keeping the user's intended browser profile/account");
     expect(prompt).toContain("Do not silently retry a background refusal");
@@ -297,7 +297,7 @@ describe("computerPrompt", () => {
   });
 
   it("prefers a saved login through fill_login, which submits the form, before asking the person", () => {
-    expect(SIGN_IN_PROMPT).toContain("When you have a saved login for the site, open its login page in your browser and call fill_login: OpenMausBot types the password and any one-time code itself and submits the form");
+    expect(SIGN_IN_PROMPT).toContain("When you have a saved login for the site, open its login page in your browser and call fill_login: Naav types the password and any one-time code itself and submits the form");
     expect(SIGN_IN_PROMPT.indexOf("fill_login")).toBeLessThan(SIGN_IN_PROMPT.indexOf("call request_sign_in"));
   });
 
@@ -315,7 +315,7 @@ describe("computerPrompt", () => {
   it("names the Vault's secrets a bot may use, once each, so it asks for them by name", () => {
     expect(savedSecretsPrompt([])).toBe("");
     expect(savedSecretsPrompt([{ name: "Stripe key", refOnly: true }, { name: "stripe-key" }, { name: "Notion\n token" }, { name: "Acme", refOnly: true }]))
-      .toBe(' Secrets in the Vault you may use: "stripe-key", "Notion token", "Acme" (ref only). To use one, call request_credential with its name as the label: OpenMausBot hands it over at once with no card, and you never see the value.');
+      .toBe(' Secrets in the Vault you may use: "stripe-key", "Notion token", "Acme" (ref only). To use one, call request_credential with its name as the label: Naav hands it over at once with no card, and you never see the value.');
     const many = Array.from({ length: 45 }, (_, index) => ({ name: `key ${index}` }));
     expect(savedSecretsPrompt(many)).toContain('"key 39" and 5 more.');
     expect(savedSecretsPrompt([{ name: "x".repeat(200) }])).toContain(`"${"x".repeat(80)}"`);
@@ -721,7 +721,7 @@ describe("a heavy bot", () => {
   });
 });
 
-describe("the MausBot app map", () => {
+describe("the Naav app map", () => {
   it("rides only the default bot's persona, in the stable half", () => {
     const withMap = botPersona({ name: "Maus", defaultBot: {} });
     expect(withMap).toContain("shared Skills library every bot can be assigned from");

@@ -433,9 +433,9 @@ export function serviceLayout({ home, folder = DEFAULT_INSTALL_FOLDER, port }) {
 /** A systemd user unit: runs as the person, needs no root, starts with their user manager (at boot once linger is on). */
 export function userSystemdUnit(layout) {
   return [
-    "# Written by the MausBot app. Setting the server up again from the app rewrites it.",
+    "# Written by the Naav app. Setting the server up again from the app rewrites it.",
     "[Unit]",
-    "Description=MausBot server",
+    "Description=Naav server",
     "After=network-online.target",
     "",
     "[Service]",

@@ -48,21 +48,21 @@ jobs:
             --pattern '*.yml' --pattern 'OpenMausBot*' --pattern 'SHA256SUMS-ubuntu-x64.txt'
           required=(
             latest-linux.yml latest-mac.yml latest.yml
-            "OpenMausBot-$version-amd64.deb"
-            "OpenMausBot-$version-arm64.dmg"
-            "OpenMausBot-$version-arm64.dmg.blockmap"
-            "OpenMausBot-$version-arm64.zip"
-            "OpenMausBot-$version-arm64.zip.blockmap"
-            "OpenMausBot-$version-setup.exe"
-            "OpenMausBot-$version-setup.exe.blockmap"
-            "OpenMausBot-$version-x64.dmg"
-            "OpenMausBot-$version-x64.dmg.blockmap"
-            "OpenMausBot-$version-x64.zip"
-            "OpenMausBot-$version-x64.zip.blockmap"
-            "OpenMausBot-$version-x86_64.AppImage"
-            "OpenMausBot-$version-x86_64.rpm"
-            OpenMausBot-amd64.deb OpenMausBot-intel.dmg OpenMausBot-setup.exe OpenMausBot-x86_64.rpm
-            OpenMausBot.AppImage OpenMausBot.dmg SHA256SUMS-ubuntu-x64.txt
+            "Naav-$version-amd64.deb"
+            "Naav-$version-arm64.dmg"
+            "Naav-$version-arm64.dmg.blockmap"
+            "Naav-$version-arm64.zip"
+            "Naav-$version-arm64.zip.blockmap"
+            "Naav-$version-setup.exe"
+            "Naav-$version-setup.exe.blockmap"
+            "Naav-$version-x64.dmg"
+            "Naav-$version-x64.dmg.blockmap"
+            "Naav-$version-x64.zip"
+            "Naav-$version-x64.zip.blockmap"
+            "Naav-$version-x86_64.AppImage"
+            "Naav-$version-x86_64.rpm"
+            Naav-amd64.deb Naav-intel.dmg Naav-setup.exe Naav-x86_64.rpm
+            Naav.AppImage Naav.dmg SHA256SUMS-ubuntu-x64.txt
           )
           for file in "${required[@]}"; do
             test -s "assets/$file" || { echo "::error::$TAG is missing $file"; exit 1; }
@@ -81,16 +81,16 @@ jobs:
           const sha512 = (file) => createHash("sha512").update(readFileSync(file)).digest("base64");
           const expected = new Map([
             ["latest-mac.yml", [
-              `OpenMausBot-${version}-x64.zip`,
-              `OpenMausBot-${version}-arm64.zip`,
-              `OpenMausBot-${version}-x64.dmg`,
-              `OpenMausBot-${version}-arm64.dmg`,
+              `Naav-${version}-x64.zip`,
+              `Naav-${version}-arm64.zip`,
+              `Naav-${version}-x64.dmg`,
+              `Naav-${version}-arm64.dmg`,
             ]],
-            ["latest.yml", [`OpenMausBot-${version}-setup.exe`]],
+            ["latest.yml", [`Naav-${version}-setup.exe`]],
             ["latest-linux.yml", [
-              `OpenMausBot-${version}-x86_64.AppImage`,
-              `OpenMausBot-${version}-amd64.deb`,
-              `OpenMausBot-${version}-x86_64.rpm`,
+              `Naav-${version}-x86_64.AppImage`,
+              `Naav-${version}-amd64.deb`,
+              `Naav-${version}-x86_64.rpm`,
             ]],
           ]);
           let bad = 0;

@@ -43,10 +43,10 @@ describe("skill usage", () => {
   });
 
   it("counts a Windows SKILL.md read from its stored JSON preview", () => {
-    const root = "C:\\Users\\Owner\\AppData\\Roaming\\OpenMausBot\\skills-library";
-    const input = JSON.stringify({ file_path: "C:\\Users\\owner\\AppData\\Roaming\\OpenMausBot\\skills-library\\skills\\alpha\\SKILL.md" });
-    const truncated = `${JSON.stringify({ file_path: "C:/Users/Owner/AppData/Roaming/OpenMausBot/skills-library/skills/beta/SKILL.md", limit: 1 }).slice(0, -3)}`;
-    const privateCopy = JSON.stringify({ file_path: "C:\\Users\\Owner\\OpenMausBot\\bots\\b1\\skills\\gamma\\SKILL.md" });
+    const root = "C:\\Users\\Owner\\AppData\\Roaming\\Naav\\skills-library";
+    const input = JSON.stringify({ file_path: "C:\\Users\\owner\\AppData\\Roaming\\Naav\\skills-library\\skills\\alpha\\SKILL.md" });
+    const truncated = `${JSON.stringify({ file_path: "C:/Users/Owner/AppData/Roaming/Naav/skills-library/skills/beta/SKILL.md", limit: 1 }).slice(0, -3)}`;
+    const privateCopy = JSON.stringify({ file_path: "C:\\Users\\Owner\\Naav\\bots\\b1\\skills\\gamma\\SKILL.md" });
     expect(skillsUsedByTools([
       { name: "Read", input },
       { name: "Read", input: truncated },

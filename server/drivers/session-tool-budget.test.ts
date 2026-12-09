@@ -266,12 +266,12 @@ describe("the session's tool budget over every server", () => {
     const notes: Stdio = { name: "notes", command: "npx", args: ["notes-mcp"], env: [] };
     const { planned, logged } = plan([agents, notes], mkdtempSync(join(tmpdir(), "stb-")));
     expect(planned[1]).toBe(notes);
-    expect(logged).toContain(`[mcp] notes: not relayed by OpenMausBot, so not fitted to the session's tool budget (${UNKNOWN_LIST_RESERVE} bytes set aside each)`);
+    expect(logged).toContain(`[mcp] notes: not relayed by Naav, so not fitted to the session's tool budget (${UNKNOWN_LIST_RESERVE} bytes set aside each)`);
   });
 
   it("sizes the computer's bridge wherever the computer runs (this computer, Local VM, VPS), from source or the built app", () => {
     const recordsDir = mkdtempSync(join(tmpdir(), "stb-"));
-    const built = (name: string) => `C:\\Program Files\\OpenMausBot\\resources\\server\\${name}.js`;
+    const built = (name: string) => `C:\\Program Files\\Naav\\resources\\server\\${name}.js`;
     const bridges = [SPAWNED_PROXIES.localComputer, SPAWNED_PROXIES.containerMcp, SPAWNED_PROXIES.vpsContainerMcp, built("container-mcp"), built("vps-container-mcp")];
     for (const script of bridges) {
       const { planned, logged } = plan([agents, { ...relay("computer", script), args: [script, "docker", "omb-local-vm"] }], recordsDir);

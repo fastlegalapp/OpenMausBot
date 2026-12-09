@@ -87,13 +87,13 @@ describe("the doctor in chat", () => {
     const report = await runSelfDoctor(facts({ latest: async () => ({ latest: "0.1.196", available: true, command: "npm install -g openmausbot@0.1.196" }) }), { owner: true });
     const version = report.checks.find((check) => check.id === "version")!;
     expect(version.status).toBe("problem");
-    expect(version.lines[0]).toBe("This is OpenMausBot 0.1.195; 0.1.196 is out.");
+    expect(version.lines[0]).toBe("This is Naav 0.1.195; 0.1.196 is out.");
     expect(version.instruction).toContain("npm install -g openmausbot@0.1.196");
   });
 
   it("says a build newer than the release its channel follows is not behind", async () => {
     const report = await runSelfDoctor(facts({ latest: async () => ({ latest: "0.1.194", available: false }) }), { owner: true });
-    expect(report.checks.find((check) => check.id === "version")!.lines).toEqual(["This is OpenMausBot 0.1.195, newer than the last release this install follows (0.1.194)."]);
+    expect(report.checks.find((check) => check.id === "version")!.lines).toEqual(["This is Naav 0.1.195, newer than the last release this install follows (0.1.194)."]);
   });
 
   it("names the engines bots use and the ones that work, and counts the rest", async () => {

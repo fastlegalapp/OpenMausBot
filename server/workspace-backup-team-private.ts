@@ -196,4 +196,4 @@ export function stripTeamPrivate(snapshot: { messages: string; runtime: string }
   });
 }
 
-export const TEAM_PRIVATE_NOTE = "Members' private chats are theirs alone and are not in this export: their conversations, what bots remember from them, their own MausBot and their About you stay out, and so do the bots' Data tables, which don't record whose chat loaded them.";
+export const TEAM_PRIVATE_NOTE = "Members' private chats are theirs alone and are not in this export: their conversations, what bots remember from them, their own Naav and their About you stay out, and so do the bots' Data tables, which don't record whose chat loaded them.";

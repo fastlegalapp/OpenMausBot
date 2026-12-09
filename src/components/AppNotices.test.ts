@@ -31,7 +31,7 @@ vi.mock("./cloud-buy/NightCard", () => ({ NightCard: ({ children }: { children: 
 vi.mock("./whats-new/TeamPicture", () => ({ TeamPicture: () => null }));
 // Who MausBot belongs to: unknown (as before the session answers) unless a test says otherwise.
 vi.mock("@/lib/default-bot", async original => ({ ...await original<typeof import("@/lib/default-bot")>(), useViewerEmail: () => f.viewerEmail }));
-vi.mock("@/lib/brand", () => ({ brandStatus: () => ({ brand: { name: "OpenMausBot" }, source: f.brand, file: "" }), productName: () => "MausBot" }));
+vi.mock("@/lib/brand", () => ({ brandStatus: () => ({ brand: { name: "Naav" }, source: f.brand, file: "" }), productName: () => "Naav" }));
 vi.mock("./Avatar", async original => ({ ...await original<typeof import("./Avatar")>(), MausAvatar: () => null, BotAvatar: () => null }));
 vi.mock("./lazy-screens", async original => ({ ...await original<typeof import("./lazy-screens")>(), GrokMoveDialog: () => "THE MOVE DIALOG" }));
 vi.mock("@/components/EngineLibrary", () => ({ engineReady: (instance: { snapshot: { state: string; authenticated?: boolean } }) =>
@@ -60,7 +60,7 @@ const plans = [
 const TRIAL_OFFER: CloudOffer = { plans, recommended: "pro", creditUsd: 5, refundDays: 14 };
 const PLAIN_OFFER: CloudOffer = { plans: plans.map(({ trialDays: _days, ...plan }) => plan), recommended: "pro", refundDays: 14 };
 const INTRO = "Keep your bots working when this computer is off";
-const STAR = "Enjoying MausBot?";
+const STAR = "Enjoying Naav?";
 const signedOut: CloudAccountState = { status: "signed-out" };
 const free: CloudAccountState = { status: "connected", account: { id: "a", email: "person@example.test" }, entitlement: { plan: "free", status: "inactive", expiresAt: null, version: 1 } };
 const paid = (extra: Partial<CloudAccountState> = {}): CloudAccountState => ({ ...free, entitlement: { plan: "pro", tier: "pro", status: "active", expiresAt: NOW + 30 * DAY, version: 2 }, ...extra });
@@ -612,7 +612,7 @@ describe("What's new after the update", () => {
     expect(steps().map(props => props.action)).toEqual(["seen", "not_now"]);
   });
 
-  it("a new install sees it once onboarding is done and a bot has answered, the welcome's own launch included, never in the launch MausBot's card took", async () => {
+  it("a new install sees it once onboarding is done and a bot has answered, the welcome's own launch included, never in the launch Naav's card took", async () => {
     f.state.config.onboarding = { ...EMPTY_ONBOARDING };
     expect(on(await launch()), "onboarding not done").toBeNull();
     f.state.config.onboarding = { ...EMPTY_ONBOARDING, completedAt: "2026-10-16", version: 1, hintsSeen: [] };
@@ -627,11 +627,11 @@ describe("What's new after the update", () => {
     expect(on(await settle()), "the first reply came, in the launch the welcome finished in").toBe("server");
     session.clear(); f.values = []; desk = desktopMachine(); storage.delete(ID); f.state.config.onboarding.hintsSeen = [];
     markLaunchDialog("mausbot");
-    expect(on(await launch()), "the launch MausBot's first card took").toBeNull();
+    expect(on(await launch()), "the launch Naav's first card took").toBeNull();
     expect(on(await relaunch())).toBe("server");
   });
 
-  it("claims the launch for the popups, so MausBot's card waits for a later one", async () => {
+  it("claims the launch for the popups, so Naav's card waits for a later one", async () => {
     await launch();
     expect(launchDialogShown()).toBe("notices");
   });
@@ -744,7 +744,7 @@ describe("What's new after the update", () => {
 });
 
 describe("the product-updates question after the update", () => {
-  const QUESTION = "Get MausBot updates?", POPUP = "Meet the new MausBot Cloud";
+  const QUESTION = "Get Naav updates?", POPUP = "Meet the new MausBot Cloud";
   const RECEIPT = "R".repeat(43);
   let saved: unknown;
   let accountAnswer: { status: string; textVersion: string } | null;
@@ -802,7 +802,7 @@ describe("the product-updates question after the update", () => {
     expect(later).toContain(QUESTION); expect(later).not.toContain(POPUP);
   });
 
-  it("waits while MausBot's first-launch card is due, then follows it in the same launch once it closes", async () => {
+  it("waits while Naav's first-launch card is due, then follows it in the same launch once it closes", async () => {
     f.viewerEmail = null;
     f.state.bots = [{ ...structuredClone(FIRST_REPLY[0]), id: "maus", defaultBot: {} }];
     expect(await launch(), "the card is due: the question waits for it").not.toContain(QUESTION);
@@ -900,7 +900,7 @@ describe("the Move from Grok Bot popup", () => {
     for (const part of ['role="dialog"', 'aria-modal="true"', "data-grok-move-popup"]) expect(html).toContain(part);
     expect(events()).toEqual(["shown"]);
     expect(launchNotice()).toBe(GROK_MOVE_NOTICE);
-    expect(launchDialogShown(), "MausBot's card waits for a later launch").toBe("notices");
+    expect(launchDialogShown(), "Naav's card waits for a later launch").toBe("notices");
     expect(await settle()).toContain(TITLE);
     expect(events(), "shown is counted once").toHaveLength(1);
     expect(reads(), "showing it looks at neither Downloads nor the Grok Bot app").toEqual([]);
@@ -1185,7 +1185,7 @@ describe("bots in two places", () => {
     const asking = await settle();
     expect(asking).toContain("Move this computer&#x27;s bots to My Cloud?");
     expect(asking, "My Cloud names the way back").toContain("Keep this computer&#x27;s bots on this computer");
-    expect(asking, "the move keeps this computer in use, unless lending is paused").toContain("Bots on My Cloud still use this computer when you type on it, unless you pause that in the OpenMausBot icon&#x27;s menu.");
+    expect(asking, "the move keeps this computer in use, unless lending is paused").toContain("Bots on My Cloud still use this computer when you type on it, unless you pause that in the Naav icon&#x27;s menu.");
     press("Cancel");
     const after = await settle();
     expect(accepted).toEqual([]);
@@ -1263,8 +1263,8 @@ describe("bots in two places", () => {
 });
 
 describe("What's new for everyone once more: your own server, the sponsor's, then the Cloud and Team", () => {
-  const SERVER = "Your own server, no terminal needed", TEAMS = "MausBot is better with your team", CORNER = 'data-notice="modelgo-offer"';
-  const SPONSOR = "ModelGo is now in MausBot";
+  const SERVER = "Your own server, no terminal needed", TEAMS = "Naav is better with your team", CORNER = 'data-notice="modelgo-offer"';
+  const SPONSOR = "ModelGo is now in Naav";
   const OLD = [PREVIOUS_WHATS_NEW_NOTICE, OLDER_WHATS_NEW_NOTICE, EARLIER_WHATS_NEW_NOTICE, TEAMS_NOTICE, MODELGO_OFFER_NOTICE];
   const due = () => { storage.delete(WHATS_NEW_NOTICE); desk = desktopMachine(); f.state.config.onboarding.hintsSeen = hints().filter(id => id !== WHATS_NEW_NOTICE); };
   const sponsor = () => vi.mocked(track).mock.calls.filter(([name]) => name === "modelgo_offer").map(([, props]) => props);
@@ -1305,7 +1305,7 @@ describe("What's new for everyone once more: your own server, the sponsor's, the
 
   it("your own server names Settings' page and steps as the app does; its button opens Settings → Devices at Add your own server and ends it for good", async () => {
     const html = await launch();
-    expect(html).toContain("Pick a Mac or Linux machine you can sign in to with SSH, like a Mac mini at home or one you rent. MausBot installs itself there and stays connected. It&#x27;s in Settings → Devices → Add a device → Your own server.");
+    expect(html).toContain("Pick a Mac or Linux machine you can sign in to with SSH, like a Mac mini at home or one you rent. Naav installs itself there and stays connected. It&#x27;s in Settings → Devices → Add a device → Your own server.");
     press("Add your own server"); await flush();
     expect(f.dispatch).toHaveBeenCalledWith({ type: "toggleAppSettings", open: true, section: "devices" });
     expect(takeServerSetup(), "Devices opens Add your own server once").toBe(true);
@@ -1417,7 +1417,7 @@ describe("What's new for everyone once more: your own server, the sponsor's, the
     expect(await relaunch(), "the next launch").toContain(SERVER);
   });
 
-  it("never in the launch MausBot's first-launch card took", async () => {
+  it("never in the launch Naav's first-launch card took", async () => {
     f.viewerEmail = null;
     f.state.bots = [{ ...structuredClone(FIRST_REPLY[0]), id: "maus", defaultBot: {} }];
     expect(await launch(), "the card is due").not.toContain(SERVER);
@@ -1514,10 +1514,10 @@ describe("cards from the announcements file", () => {
 
   it("a card left up keeps the corner: a card that arrives meanwhile waits for it to close", async () => {
     returning(); storage.delete(STAR_NOTICE); storage.set(CLOUD_INTRO, "1"); feed = [];
-    expect(await launch()).toContain("Enjoying MausBot?");
+    expect(await launch()).toContain("Enjoying Naav?");
     feed = [card("phone-app")]; forgetAnnouncementCards();
     const still = await settle();
-    expect(still, "the star took the launch and is still up").toContain("Enjoying MausBot?"); expect(still).not.toContain("Title of phone-app");
+    expect(still, "the star took the launch and is still up").toContain("Enjoying Naav?"); expect(still).not.toContain("Title of phone-app");
     press("Not now"); await flush();
     expect(await settle()).toContain("Title of phone-app");
   });
@@ -1593,8 +1593,8 @@ describe("cards from the announcements file", () => {
   });
 });
 
-describe("Update MausBot on your phone", () => {
-  const TITLE = "Update MausBot on your phone", WHATS_NEW = "Your own server, no terminal needed";
+describe("Update Naav on your phone", () => {
+  const TITLE = "Update Naav on your phone", WHATS_NEW = "Your own server, no terminal needed";
   const OLD = { id: "0f8c2a41-1111-4222-8333-444455556666", name: "Ada's iPhone", createdAt: 1, lastSeenAt: 1, cloudDesktopAccess: false };
   const NEW = { id: "5b5b5b5b-1111-4222-8333-444455556666", name: "Work phone", createdAt: 1, lastSeenAt: 1, cloudDesktopAccess: false, e2eAt: 2 };
   const OTHER = { ...OLD, id: "7c7c7c7c-1111-4222-8333-444455556666", name: "Old Android" };
@@ -1611,7 +1611,7 @@ describe("Update MausBot on your phone", () => {
   it("shows once this computer's link ended and a paired phone has an older app: the phone, what to do, Open Devices and Not now", async () => {
     const shown = await launch();
     expect(shown).toContain(TITLE); expect(shown).toContain('data-notice="phone-update"');
-    for (const text of ["Ada&#x27;s iPhone has an older version of the MausBot app, which can no longer connect to this computer away from your Wi-Fi.",
+    for (const text of ["Ada&#x27;s iPhone has an older version of the Naav app, which can no longer connect to this computer away from your Wi-Fi.",
       "Update the app on that phone, then open it once on the same Wi-Fi as this computer. If that doesn&#x27;t reconnect it, pair it again.",
       "Open Devices", "Not now"]) expect(shown).toContain(text);
     expect(shown).not.toContain("Work phone");
@@ -1638,7 +1638,7 @@ describe("Update MausBot on your phone", () => {
 
   it("names how many phones when more than one has an older app", async () => {
     devices = [OLD, OTHER]; bridgesOn();
-    expect(await launch()).toContain("2 of your phones have an older version of the MausBot app");
+    expect(await launch()).toContain("2 of your phones have an older version of the Naav app");
   });
 
   it("never when no paired phone has an older app, nor when this computer's link was not ended", async () => {
@@ -1695,7 +1695,7 @@ describe("Update MausBot on your phone", () => {
 });
 
 describe("the Teams What's new", () => {
-  const TITLE = "MausBot is better with your team";
+  const TITLE = "Naav is better with your team";
   const POINTS = ["One shared bot for everyone: set it up once, everyone uses it.", "Team files and templates everyone&#x27;s bots can use.",
     "Private chats stay private, even from admins.", "$40 a month for 2 people, $12 for each extra person."];
   const TEAM = { id: "team-acme", name: "Acme", cloudPage: "https://admin.openmausbot.com/cloud" };
@@ -1974,7 +1974,7 @@ describe("bots together by default", () => {
 });
 
 describe("ModelGo's sponsor card, once more on its own", () => {
-  const TITLE = "ModelGo is now in MausBot", LINE = "One API key, every model.", CARD = 'data-notice="modelgo-offer"';
+  const TITLE = "ModelGo is now in Naav", LINE = "One API key, every model.", CARD = 'data-notice="modelgo-offer"';
   const URL_EXACT = "https://modelgo.ai/?utm_source=openmausbot&utm_medium=sponsorship&utm_content=app&campaign_id=openmausbot&ad_group_id=app";
   const due = () => { storage.delete(MODELGO_CARD_NOTICE); };
   const events = () => vi.mocked(track).mock.calls.filter(([name]) => name === "modelgo_offer").map(([, props]) => props);
@@ -2148,7 +2148,7 @@ describe("the MausBot Cloud popup, once after the update", () => {
     storage.delete(MODELGO_CARD_NOTICE);
     expect(await showsAfterQuiet(launch())).toContain(TITLE);
     expect(await relaunch().then(quiet), "the app quit with it open, then opened again").not.toContain(TITLE);
-    expect(render()).toContain("ModelGo is now in MausBot");
+    expect(render()).toContain("ModelGo is now in Naav");
   });
 
   it("Get MausBot Cloud opens the app's own Cloud purchase, tagged as this popup, and it never shows again", async () => {
@@ -2294,7 +2294,7 @@ describe("the MausBot Cloud popup, once after the update", () => {
   });
 
   it("keeps ModelGo's sponsor card: the popup takes its launch and ModelGo shows on the next; someone it isn't for sees ModelGo as before", async () => {
-    const MODELGO = "ModelGo is now in MausBot";
+    const MODELGO = "ModelGo is now in Naav";
     storage.delete(MODELGO_CARD_NOTICE);
     const first = await showsAfterQuiet(launch());
     expect(first).toContain(TITLE); expect(first, "one notice a launch").not.toContain(MODELGO);

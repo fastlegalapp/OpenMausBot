@@ -424,7 +424,7 @@ describe("which stops a service starts again from", () => {
     expect(readFileSync(join(dir, REGISTRY_STOP_FILE), "utf8"), "once it has stopped for good, restarts rewrite nothing").toBe(record);
     expect(readRegistryStop(dir)).toMatchObject({ reason: "unexpected", choices: [], repeats: 3 });
     expect(lines[1]).toContain("Nothing is wrong with your data and nothing was changed");
-    expect(lines[2]).toContain("This happened on 3 starts in a row, so OpenMausBot is not started again by itself");
+    expect(lines[2]).toContain("This happened on 3 starts in a row, so Naav is not started again by itself");
     expect(lines[2]).not.toMatch(/--recover|restore/);
   });
 

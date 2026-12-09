@@ -78,7 +78,7 @@ describe("what each host lets a bot's browser reach", () => {
     }
   });
 
-  it("never reaches OpenMausBot's own ports, on loopback or on this machine's own addresses", async () => {
+  it("never reaches Naav's own ports, on loopback or on this machine's own addresses", async () => {
     for (const host of ["desktop", "server", "cloud"] as const) {
       for (const [target, address] of [["127.0.0.1:8799", "127.0.0.1"], ["localhost:8799", "::1"], ["::ffff:7f00:1:8799", "::ffff:7f00:1"], ["192.168.1.5:8799", "192.168.1.5"], ["198.51.100.7:8799", "198.51.100.7"]]) {
         expect(await decide(host, target!, [address!], { allowed: () => true, botPort: async () => true }), `${host} ${target}`).toBe("omb");
@@ -142,7 +142,7 @@ describe("what each host lets a bot's browser reach", () => {
     expect(await decide("cloud", "localhost:9000", ["127.0.0.1"], { allowed: () => true })).toBe("this-computer");
   });
 
-  it("lets a server's owner open this server's own sites and its local network, but never OpenMausBot or metadata", async () => {
+  it("lets a server's owner open this server's own sites and its local network, but never Naav or metadata", async () => {
     const on = { localNetwork: true };
     expect(await decide("server", "app.example:443", ["198.51.100.7"], on)).toBeNull();
     expect(await decide("server", "localhost:5173", ["127.0.0.1"], on)).toBeNull();
@@ -166,7 +166,7 @@ describe("what each host lets a bot's browser reach", () => {
     }
   });
 
-  it("keeps OpenMausBot's own ports shut inside an allow entry, as the owner's switch already does", async () => {
+  it("keeps Naav's own ports shut inside an allow entry, as the owner's switch already does", async () => {
     const entry = { allowed: () => true, localNetwork: false };
     expect(await decide("server", "172.18.0.1:8799", ["172.18.0.1"], entry)).toBe("omb");
     // The entry still opens the rest of that range.

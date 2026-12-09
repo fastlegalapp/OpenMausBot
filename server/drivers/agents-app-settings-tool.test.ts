@@ -15,7 +15,7 @@ describe("app_settings about and doctor", () => {
   });
 
   it("reach the turn's tool cues as one line", () => {
-    expect(toolCues(tools())).toContain("\napp_settings: how OpenMausBot works, what it can do or where something is: call about with the topic, answer from its page.");
+    expect(toolCues(tools())).toContain("\napp_settings: how Naav works, what it can do or where something is: call about with the topic, answer from its page.");
   });
 
   it("are accepted by the full schema a call is held to", () => {

@@ -101,7 +101,7 @@ export function linkSharedCodexHome(sharedHome: string | null, mausHome: string,
     for (const name of SHARED_FOLDERS) mkdirSync(join(shared, name), { recursive: true, mode: 0o700 });
     names = readdirSync(shared);
   } catch (error) {
-    note(shared, `could not share your Codex home with MausBot's: ${(error as Error).message}`);
+    note(shared, `could not share your Codex home with Naav's: ${(error as Error).message}`);
     return false;
   }
   const kept: string[] = [];
@@ -110,10 +110,10 @@ export function linkSharedCodexHome(sharedHome: string | null, mausHome: string,
     try {
       if (!linkEntry(join(shared, name), join(own, name), name)) kept.push(name);
     } catch (error) {
-      note(join(own, name), `could not link ${JSON.stringify(name)} of your Codex home into MausBot's: ${(error as Error).message}`);
+      note(join(own, name), `could not link ${JSON.stringify(name)} of your Codex home into Naav's: ${(error as Error).message}`);
     }
   }
-  if (kept.length) note(own, `MausBot's Codex home keeps its own ${kept.join(", ")} from earlier turns; the rest of your Codex home is shared`);
+  if (kept.length) note(own, `Naav's Codex home keeps its own ${kept.join(", ")} from earlier turns; the rest of your Codex home is shared`);
   return login === "own" || personLogin(shared, own);
 }
 
@@ -155,11 +155,11 @@ export function keepChatsOutOfCodexHistory(env: Record<string, string | undefine
     if (!linkSharedCodexHome(person, home, "person")) {
       // Never copy or hard-link auth.json instead: Codex saves a login by renaming a new file over it, so the copies
       // would split refresh tokens.
-      note(home, "your Codex sign-in is not in MausBot's Codex home, so this turn uses your own home and its chats keep reaching your Codex history");
+      note(home, "your Codex sign-in is not in Naav's Codex home, so this turn uses your own home and its chats keep reaching your Codex history");
       return "unlinked";
     }
   } catch (error) {
-    note(home, `could not make MausBot's Codex home, so this turn uses yours: ${(error as Error).message}`);
+    note(home, `could not make Naav's Codex home, so this turn uses yours: ${(error as Error).message}`);
     return "unlinked";
   }
   env.CODEX_HOME = home;

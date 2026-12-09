@@ -80,7 +80,7 @@ export function mac({ runOk = true, trash = true, enabled = true, desktop = "/Us
   return { fs, calls, trashed, options, installer: createAppInstaller(options), dir: "/Users/u/Applications/MausBot Apps", desktop };
 }
 
-export function windows({ executable = "C:\\Users\\u\\AppData\\Local\\Programs\\OpenMausBot\\OpenMausBot.exe", desktop = "C:\\Users\\u\\Desktop", makeDesktop = false } = {}) {
+export function windows({ executable = "C:\\Users\\u\\AppData\\Local\\Programs\\Naav\\Naav.exe", desktop = "C:\\Users\\u\\Desktop", makeDesktop = false } = {}) {
   const fs = memoryFs(path.win32);
   if (makeDesktop) fs.entries.set(desktop, { type: "dir" });
   const shortcuts = [];
@@ -98,7 +98,7 @@ export function windows({ executable = "C:\\Users\\u\\AppData\\Local\\Programs\\
 }
 
 /** `xdg`: what `xdg-user-dir DESKTOP` prints (null: it is not installed); `makeDesktop`: the folder that exists. */
-export function linux({ executable = "/home/u/Apps/OpenMausBot.AppImage", xdg = null, makeDesktop = null } = {}) {
+export function linux({ executable = "/home/u/Apps/Naav.AppImage", xdg = null, makeDesktop = null } = {}) {
   const fs = memoryFs(path.posix);
   if (makeDesktop) fs.entries.set(makeDesktop, { type: "dir" });
   const runs = [];

@@ -104,7 +104,7 @@ describe("GET /api/license", () => {
   }
   const service: RequestAuth = { kind: "loopback", scopes: ["client"], trust: "service" };
 
-  it("answers the MausBot connector on a shared server six fields of state, only for a digest of a licence this server accepted", async () => {
+  it("answers the Naav connector on a shared server six fields of state, only for a digest of a licence this server accepted", async () => {
     const key = await licensed();
     const base = await serve(service);
     const read = (proof?: string) => fetch(`${base}/api/license`, proof === undefined ? {} : { headers: { [LICENSE_PROOF_HEADER]: proof } });

@@ -601,7 +601,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     ]);
   };
 
-  it("keeps OpenMausBot's own computer and browser screenshots out of the chat, and a custom tool's in", async () => {
+  it("keeps Naav's own computer and browser screenshots out of the chat, and a custom tool's in", async () => {
     await create(undefined, { FAKE_CLAUDE_TOOL_CALLS: screenCalls() });
     const mount = { command: process.execPath, args: ["fixture-screen"], env: {} };
     await instance.adapter.sendTurn({ threadId: "t-own-screen", text: "look at the screen",
@@ -612,7 +612,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     ]);
   });
 
-  it("keeps a screenshot from a same-named server OpenMausBot did not mount this turn", async () => {
+  it("keeps a screenshot from a same-named server Naav did not mount this turn", async () => {
     await create(undefined, { FAKE_CLAUDE_TOOL_CALLS: screenCalls() });
     await instance.adapter.sendTurn({ threadId: "t-unmounted-screen", text: "look at the screen" });
     await recorder.until((e) => e.type === "turn.completed");
@@ -1836,7 +1836,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
       expect(Object.entries(seen.settings.skillOverrides).filter(([, listing]) => listing === "off")).toEqual([["workflow-authoring", "off"]]);
     });
 
-    it("reaches a turn in a thread's own folder, beside OpenMausBot's own settings", async () => {
+    it("reaches a turn in a thread's own folder, beside Naav's own settings", async () => {
       const dump = join(scratch, "bot-settings.json");
       process.env.FAKE_CLAUDE_DUMP = dump;
       await create();
@@ -2187,7 +2187,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(after.settings.env.ANTHROPIC_API_KEY).toBe("synthetic-new");
   });
 
-  it("loads third-party MCP tools on demand and keeps OpenMausBot's own servers loaded", async () => {
+  it("loads third-party MCP tools on demand and keeps Naav's own servers loaded", async () => {
     await create();
     const dump = join(scratch, "tool-search.json");
     process.env.FAKE_CLAUDE_DUMP = dump;
@@ -2712,7 +2712,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(claudeCliUpdate("2.1.321 (Claude Code)", "claude")).toBeUndefined();
     expect(claudeCliUpdate("2.1.281 (Claude Code)", "/opt/bin/claude")).toEqual({
       title: "Update Claude Code for smaller turns",
-      message: expect.stringContaining("Claude Code 2.1.281 predates 2.1.285, so every Claude turn sends all of OpenMausBot's tools in full"),
+      message: expect.stringContaining("Claude Code 2.1.281 predates 2.1.285, so every Claude turn sends all of Naav's tools in full"),
       command: "/opt/bin/claude update",
     });
     expect(claudeCliUpdate("2.1.267 (Claude Code)", "claude")?.title).toBe("Update Claude Code for smaller turns");
@@ -3339,7 +3339,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(recorder.events).toContainEqual(expect.objectContaining({
       type: "request.resolved", requestId: opened.requestId, behavior: "deny", source: "system",
     }));
-    await expect.poll(() => askAnswers(log)[0]?.answer).toMatchObject({ behavior: "deny", message: "OpenMausBot: the turn ended" });
+    await expect.poll(() => askAnswers(log)[0]?.answer).toMatchObject({ behavior: "deny", message: "Naav: the turn ended" });
     await expect(instance.adapter.respondToRequest(threadId, opened.requestId, { behavior: "allow" })).resolves.toBe("unavailable");
     expect(await recorder.until((e) => e.type === "turn.completed" && e.turnId === running.turnId)).toMatchObject({ ok: false, stopReason: "interrupted" });
     expect(recorder.events.filter((e) => e.type === "request.opened")).toHaveLength(openedBefore);
@@ -3878,7 +3878,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(dumpedPid(dump)).not.toBe(failedLaunch);
   });
 
-  it("reports which of the turn's own MCP servers did not connect, and none of OpenMausBot's", async () => {
+  it("reports which of the turn's own MCP servers did not connect, and none of Naav's", async () => {
     await create(undefined, { FAKE_CLAUDE_MCP_FAILED: "agents,blender,stranger" });
     const custom = { blender: { command: "/usr/bin/python3", args: ["/srv/blender.py"], env: {} }, notes: { command: "npx", args: ["notes-mcp"], env: {} } };
     const turn = await instance.adapter.sendTurn({ threadId: "t-custom-failed", text: "one", integrations: { custom } });
@@ -4504,7 +4504,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     await instance.adapter.interruptTurn("t-perm-stop");
     const resolved = await recorder.until((e) => e.type === "request.resolved" && e.requestId === opened.requestId);
     expect(resolved).toMatchObject({ behavior: "deny", source: "system" });
-    await expect.poll(() => askAnswers(log)[0]?.answer).toMatchObject({ behavior: "deny", message: "OpenMausBot: the turn ended" });
+    await expect.poll(() => askAnswers(log)[0]?.answer).toMatchObject({ behavior: "deny", message: "Naav: the turn ended" });
     await recorder.until((e) => e.type === "turn.completed");
     await expect(instance.adapter.respondToRequest("t-perm-stop", opened.requestId, { behavior: "allow" })).resolves.toBe("unavailable");
   });
@@ -4516,7 +4516,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     await instance.adapter.sendTurn({ threadId: "t-question-stop", text: "go" });
     await recorder.until((e) => e.type === "request.opened");
     await instance.adapter.interruptTurn("t-question-stop");
-    await expect.poll(() => askAnswers(log)[0]?.answer).toEqual({ ok: true, content: [{ type: "text", text: "OpenMausBot: the turn is ending — wrap up." }] });
+    await expect.poll(() => askAnswers(log)[0]?.answer).toEqual({ ok: true, content: [{ type: "text", text: "Naav: the turn is ending — wrap up." }] });
     await recorder.until((e) => e.type === "turn.completed");
   });
 

@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 describe.skipIf(!gh)("GitHub CLI and the D-Bus session (Linux)", () => {
-  it("dials the address it is given, so OpenMausBot's dead one keeps it away from the person's keyring", async () => {
+  it("dials the address it is given, so Naav's dead one keeps it away from the person's keyring", async () => {
     dir = mkdtempSync(join(tmpdir(), "omb-gh-dbus-"));
     const folders = { home: join(dir, "home"), config: join(dir, "config") };
     for (const folder of [folders.home, folders.config, join(folders.home, ".run")]) mkdirSync(folder, { recursive: true });

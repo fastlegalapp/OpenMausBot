@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, it } from "vitest";
 import { launchVerificationServer, runControlOmb } from "../scripts/control-omb.ts";
 
-it("gives an engine that takes MCP servers by URL OpenMausBot's own tools as endpoints, no proxy process each, every one listed and callable", async () => {
+it("gives an engine that takes MCP servers by URL Naav's own tools as endpoints, no proxy process each, every one listed and callable", async () => {
   const fixture = await launchVerificationServer({}, undefined, undefined, undefined, undefined, undefined, ["customAcp", "omp"]);
   const { url, dataDir, logPath } = fixture.info;
   const evidence: unknown[] = [{ fixture: fixture.info }];

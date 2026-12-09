@@ -161,50 +161,50 @@
   --animate-sent-border: sent-border 1.2s ease-out forwards;
 
   /* Defaults = Midnight. Kept here so the app is never unstyled. */
-  --color-app: #121212;
-  --color-panel: #0e0e0e;
-  --color-raised: #202020;
-  --color-raised-hover: #2c2c2c;
+  --color-app: #0d1015;
+  --color-panel: #10141a;
+  --color-raised: #1b212a;
+  --color-raised-hover: #232a35;
   /* the composer pill. Every skin but Daylight paints it in `raised`; there
      it is the page colour with a hairline ring, so it needs a tone (and a
      ring, transparent everywhere else) of its own. */
-  --color-composer: #1f1f1f;
-  --color-composer-ring: #2a2a2a;
+  --color-composer: #151a21;
+  --color-composer-ring: #29313c;
   /* popover and right-click menus. Same story as the composer: every skin
      but Daylight paints them in `card`, which there is the bot's bubble and
      a shade too grey for a menu. */
-  --color-menu: #1f1f1f;
-  --color-menu-hover: #f5f5f50f;
-  --color-menu-active: #f5f5f514;
-  --color-card: #1f1f1f;
-  --color-inset: #1b1b1b;
+  --color-menu: #1b212a;
+  --color-menu-hover: #e7eaf00f;
+  --color-menu-active: #e7eaf014;
+  --color-card: #1b212a;
+  --color-inset: #151a21;
   /* a control ON a card. The dark skins take their `raised` value, so this
      is a no-op for them; the light skins need a tone of their own, because
      there `raised` is pure white and a card is too. */
-  --color-control: #282828;
-  --color-hairline: #383838;
+  --color-control: #232a35;
+  --color-hairline: #29313c;
   /* the 0.5px line where two panes meet: the sidebar and the chat */
   --color-edge: color-mix(in srgb, var(--color-ink) 8%, transparent);
   /* the window's frame: its top bar and the rail of places, around the
      app's card (the sidebar and the chat). The sidebar's colour in every skin,
      so the bar, the rail and the sidebar read as one field. */
   --color-frame: var(--color-panel);
-  --color-ink: #f5f5f5;
-  --color-ink-secondary: #f5f5f5a8;
+  --color-ink: #e7eaf0;
+  --color-ink-secondary: #e7eaf0a8;
   /* quiet text: timestamps, hints, placeholders, calendar hours. It used to
      be `text-ink-secondary/70`, which fades an ink already tuned close to
      AA and landed at 2.2–4:1. Each skin sets this to the quietest ink that
      still clears 4.5:1 on every text surface, raised-hover included; on the
      light skins that leaves little room below the secondary ink, so there
      size carries the hierarchy. Measured by pnpm check:contrast. */
-  --color-ink-tertiary: #f5f5f591;
-  --color-accent: #1084fe;
-  --color-accent-border: #459ffe;
+  --color-ink-tertiary: #e7eaf091;
+  --color-accent: #4fb3a9;
+  --color-accent-border: #6cc5bb;
   /* the ring a keyboard user follows; sits on the accent so focus reads as
      "the app is talking to you", not as a browser default */
-  --color-focus: #459ffe;
-  --color-accent-text: #7fc0ff;
-  --color-bubble-user: #5a5a5a;
+  --color-focus: #6cc5bb;
+  --color-accent-text: #7fd3c9;
+  --color-bubble-user: #1f5f59;
   --color-success: #38d591;
   --color-danger: #ff5667;
   --color-warning: #ff9800;
@@ -325,28 +325,28 @@
    ───────────────────────────────────────────────────────────────────────── */
 [data-skin="midnight"] {
   --code-color-scheme: dark;
-  --color-app: #121212;
-  --color-panel: #0e0e0e;
-  --color-raised: #202020;
-  --color-raised-hover: #2c2c2c;
-  --color-composer: #1f1f1f;
-  --color-composer-ring: #2a2a2a;
-  --color-card: #1f1f1f;
-  --color-menu: #1f1f1f;    /* = card: unchanged */
-  --color-menu-hover: #f5f5f50f;
-  --color-menu-active: #f5f5f514;
-  --color-inset: #1b1b1b;
-  --color-control: #282828;
-  --color-hairline: #383838;
-  --color-ink: #f5f5f5;
-  --color-ink-secondary: #f5f5f5a8;
-  --color-ink-tertiary: #f5f5f591;
-  --color-accent: #1084fe;
-  --color-accent-border: #459ffe;
-  --color-accent-text: #7fc0ff;
-  --color-accent-ink: #ffffff;
-  --color-bubble-user: #5a5a5a;
-  --color-bubble-user-ink: #f5f5f5;   /* = ink: unchanged */
+  --color-app: #0d1015;
+  --color-panel: #10141a;
+  --color-raised: #1b212a;
+  --color-raised-hover: #232a35;
+  --color-composer: #151a21;
+  --color-composer-ring: #29313c;
+  --color-card: #1b212a;
+  --color-menu: #1b212a;    /* = card: unchanged */
+  --color-menu-hover: #e7eaf00f;
+  --color-menu-active: #e7eaf014;
+  --color-inset: #151a21;
+  --color-control: #2a323e;
+  --color-hairline: #343d4a;
+  --color-ink: #e7eaf0;
+  --color-ink-secondary: #e7eaf0a8;
+  --color-ink-tertiary: #e7eaf091;
+  --color-accent: #4fb3a9;
+  --color-accent-border: #6cc5bb;
+  --color-accent-text: #7fd3c9;
+  --color-accent-ink: #062320;
+  --color-bubble-user: #1f5f59;
+  --color-bubble-user-ink: #e7eaf0;   /* = ink: unchanged */
   --color-success: #38d591;
   --color-danger: #ff5667;
   --color-danger-ink: #ffffff;
@@ -355,7 +355,7 @@
   --color-scrollbar: #3d3d3d;
   --color-maus-line: #f5f5f5;
 
-  --color-edge: #f5f5f50f;
+  --color-edge: #e7eaf00f;
 
   --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont,
     "Segoe UI", system-ui, sans-serif;
@@ -384,6 +384,7 @@
   --identity-coral: #E5634E;
   --identity-silver: #A8ADB4;
   --identity-chrome: #B3BAC4;
+  --color-focus: #6cc5bb;
 }
 
 /* ── Atelier ───────────────────────────────────────────────────────────────
@@ -838,10 +839,10 @@
   --color-ink-secondary: #1c1c1cad;
   --color-ink-tertiary: #1c1c1ca6;
 
-  --color-accent: #126fd4;
-  --color-accent-border: #1680f3;
-  --color-accent-text: #0b69cc;
-  --color-focus: #0b6dd3;
+  --color-accent: #0f7d74;
+  --color-accent-border: #14968b;
+  --color-accent-text: #0b6e66;
+  --color-focus: #0f7d74;
   --color-accent-ink: #ffffff;
   --color-composer: #ffffff;
   --color-composer-ring: #1c1c1c1f;
@@ -3825,18 +3826,18 @@ button:disabled.bg-danger {
   /* The window's frame keeps the desktop sidebar's colour at any width: the rail of places is a page 36px wide beside
      a full page, and both draw the frame's top bar or rail in one colour. */
   :is([data-skin="midnight"]) {
-    --color-frame: #0e0e0e;
-    --color-app: #141414;
-    --color-panel: #1c1c1e;
-    --color-raised: #2c2c2e;
-    --color-raised-hover: #3a3a3c;
-    --color-composer: #2c2c2e;
-    --color-composer-ring: #3a3a3c;
-    --color-card: #242426;
-    --color-menu: #2c2c2e;
-    --color-inset: #1c1c1e;
-    --color-control: #2c2c2e;
-    --color-hairline: #3a3a3c;
+    --color-frame: #10141a;
+    --color-app: #0f1318;
+    --color-panel: #151a21;
+    --color-raised: #222933;
+    --color-raised-hover: #2c3440;
+    --color-composer: #222933;
+    --color-composer-ring: #2c3440;
+    --color-card: #1c222b;
+    --color-menu: #222933;
+    --color-inset: #151a21;
+    --color-control: #222933;
+    --color-hairline: #3a4452;
     --radius-lg: 12px;
     --radius-xl: 18px;
     --radius-2xl: 22px;
@@ -4181,3 +4182,13 @@ button:disabled.bg-danger {
 [data-composer-actions] > [data-composer-end="mic"] { order: var(--composer-order-mic, 0); }
 [data-composer-actions] > [data-call-root] { order: var(--composer-order-call, 0); }
 [data-composer-actions] > :is([data-composer-send], [data-composer-follow-up]) { order: var(--composer-order-send, 0); }
+
+/* Naav: a primary action is the teal accent in Midnight and Daylight. */
+:root:is([data-skin="midnight"], [data-skin="daylight"]) .ui-button-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+:root:is([data-skin="midnight"], [data-skin="daylight"]) .ui-button-primary:not(:disabled):is(:hover, :active) {
+  background: color-mix(in srgb, var(--color-accent) 88%, var(--color-ink));
+  color: var(--color-accent-ink);
+}

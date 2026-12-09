@@ -70,7 +70,7 @@ test("inherited Object names are not install commands", () => {
 test("a staged path that is gone is not used", () => {
   const workspace = mkdtempSync(join(tmpdir(), "omb-staged-"));
   try {
-    const present = join(workspace, "OpenMausBot.deb");
+    const present = join(workspace, "Naav.deb");
     writeFileSync(present, "x");
     const missing = join(workspace, "gone.deb");
 
@@ -184,7 +184,7 @@ test("the package marker decides the install path", () => {
     linuxPackageType({
       platform: "linux",
       resourcesPath: "/tmp/squashfs-root/resources",
-      appImage: "/home/u/OpenMausBot.AppImage",
+      appImage: "/home/u/Naav.AppImage",
       readMarker: marker(null),
     }),
     "AppImage",
@@ -194,7 +194,7 @@ test("the package marker decides the install path", () => {
     linuxPackageType({
       platform: "linux",
       resourcesPath: "/opt/app/resources",
-      appImage: "/home/u/OpenMausBot.AppImage",
+      appImage: "/home/u/Naav.AppImage",
       readMarker: marker("deb"),
     }),
     "deb",

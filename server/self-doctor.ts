@@ -148,15 +148,15 @@ const versionCheck: SelfCheck = {
   id: "version", title: "Version", scope: "own",
   async look(facts) {
     const found = await facts.latest().catch(() => null);
-    if (!found?.latest) return { status: "ok", lines: [`This is OpenMausBot ${facts.version}. Whether a newer one is out could not be checked here; the app checks for updates itself.`] };
+    if (!found?.latest) return { status: "ok", lines: [`This is Naav ${facts.version}. Whether a newer one is out could not be checked here; the app checks for updates itself.`] };
     if (!found.available) {
       return { status: "ok", lines: [found.latest === facts.version || !isNewerVersion(facts.version, found.latest)
-        ? `This is OpenMausBot ${facts.version}, the newest.`
-        : `This is OpenMausBot ${facts.version}, newer than the last release this install follows (${found.latest}).`] };
+        ? `This is Naav ${facts.version}, the newest.`
+        : `This is Naav ${facts.version}, newer than the last release this install follows (${found.latest}).`] };
     }
     return {
       status: "problem",
-      lines: [`This is OpenMausBot ${facts.version}; ${found.latest} is out.`],
+      lines: [`This is Naav ${facts.version}; ${found.latest} is out.`],
       instruction: found.command ? `Update with \`${found.command}\`, or from ${placePath("page:app")}.` : `Update from ${placePath("page:app")}.`,
     };
   },
@@ -174,7 +174,7 @@ const computersCheck: SelfCheck = {
       lines: computers.map((computer) => computer.online
         ? `${computer.name}: connected.`
         : `${computer.name}: not connected${computer.lastSeenAt ? `, last seen ${ago(now - computer.lastSeenAt)}` : ""}.`),
-      ...(offline.length ? { instruction: `Open OpenMausBot on that computer and check it is awake and online; ${placePath("page:devices")} shows its link.` } : {}),
+      ...(offline.length ? { instruction: `Open Naav on that computer and check it is awake and online; ${placePath("page:devices")} shows its link.` } : {}),
     };
   },
 };
@@ -271,7 +271,7 @@ export async function runSelfDoctor(facts: SelfDoctorFacts, viewer: Viewer, chec
 export function selfReportText(version: string, report: SelfReport): string {
   const problems = report.checks.filter((check) => check.status !== "ok");
   return [
-    `Setup check of OpenMausBot ${version}. It only looked: nothing was changed.`,
+    `Setup check of Naav ${version}. It only looked: nothing was changed.`,
     ...report.checks.map((check) => [
       `[${check.status}] ${check.title}: ${check.lines.join(" ")}`,
       ...(check.status !== "ok" && check.instruction ? [`  What to do: ${check.instruction}`] : []),

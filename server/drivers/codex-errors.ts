@@ -24,7 +24,7 @@ export function codexNotSignedIn(): string {
  * with "Try again at 5:23 PM." or "…or try again at Oct 17th, 2026 5:23 PM.", in its local time. */
 export function codexLimitMessage(said: string, timeZone = hostTimeZone()): string {
   const resets = /\btry again at ([^.]+)/i.exec(said)?.[1]?.trim();
-  return `${CODEX_USAGE_LIMIT_REACHED} This is OpenAI's limit, not your MausBot plan. ${resets
+  return `${CODEX_USAGE_LIMIT_REACHED} This is OpenAI's limit, not your Naav plan. ${resets
     ? `It resets at ${resets} (${timeZone}). Until then, manage your Codex usage in ChatGPT or switch this bot to another AI.`
     : "Manage your Codex usage in ChatGPT, or switch this bot to another AI until it resets."}`;
 }
@@ -140,7 +140,7 @@ export const codexThreadBusy = (error: unknown): boolean =>
   error instanceof CodexRpcError && CODEX_THREAD_BUSY.test(error.message);
 
 export function codexThreadBusyHelp(): string {
-  return "This conversation is open in another Codex app or process, which still has it. Close the conversation there or quit the other Codex app, then send this message again. MausBot did not stop the other run.";
+  return "This conversation is open in another Codex app or process, which still has it. Close the conversation there or quit the other Codex app, then send this message again. Naav did not stop the other run.";
 }
 
 export function missingNativeCodexThread(error: unknown, cursor: string): boolean {

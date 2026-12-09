@@ -123,7 +123,7 @@ export class AgentHost {
     return {
       apiKey: this.apiKey,
       model: { id: model },
-      name: "OpenMausBot",
+      name: "Naav",
       mcpServers,
       local: {
         cwd,

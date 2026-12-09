@@ -27,7 +27,7 @@ describe("window preferences on the server", () => {
     await callRoute(prefs.routes, { method: "PUT", path: "/api/window-prefs", body: { values: { "appearance.skin": "daylight" } }, auth: owner });
     expect(prefs.write("appearance.skin", "midnight")).toBeNull();
     open = false;
-    expect(prefs.write("appearance.skin", "dusk")).toBe("Open MausBot on this computer first; this setting lives in the app window.");
+    expect(prefs.write("appearance.skin", "dusk")).toBe("Open Naav on this computer first; this setting lives in the app window.");
     expect(prefs.read("appearance.skin")).toBe("midnight");
     open = true;
     expect(prefs.write("appearance.skin", "dusk")).toBeNull();

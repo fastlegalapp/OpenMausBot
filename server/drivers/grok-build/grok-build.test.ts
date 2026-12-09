@@ -33,7 +33,7 @@ beforeEach(() => {
     if (freeKeys.has(init.headers.Authorization?.replace(/^Bearer /, "") ?? "")) {
       return new Response(JSON.stringify({ error: { code: "plan_required", message: PLAN_REFUSAL } }), { status: 403 });
     }
-    if (String(url).endsWith("/v1/me")) return new Response(JSON.stringify({ apiKeyName: "OpenMausBot", createdAt: "2026-12-01", userEmail: "paid@example.com" }), { status: 200 });
+    if (String(url).endsWith("/v1/me")) return new Response(JSON.stringify({ apiKeyName: "Naav", createdAt: "2026-12-01", userEmail: "paid@example.com" }), { status: 200 });
     return new Response(JSON.stringify({ items: [{ id: "auto", displayName: "Auto" }, { id: "composer-2.5", displayName: "Composer 2.5" }] }), { status: 200 });
   });
 });
@@ -258,7 +258,7 @@ describe("Grok Build sign-in", () => {
     expect(existsSync(credentialPath(directory))).toBe(true);
     expect(existsSync(pendingCredentialPath(directory))).toBe(false);
     if (process.platform !== "win32") expect(statSync(credentialPath(directory)).mode & 0o777).toBe(0o600);
-    expect(log().find((entry) => entry.call === "login")).toMatchObject({ openBrowser: false, apiKeyName: "OpenMausBot", store: true });
+    expect(log().find((entry) => entry.call === "login")).toMatchObject({ openBrowser: false, apiKeyName: "Naav", store: true });
     expect(await instance!.snapshot()).toMatchObject({ authenticated: true, account: { method: "login", email: "person@example.com" } });
 
     await instance!.signOut!();

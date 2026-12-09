@@ -282,7 +282,7 @@ describe("the person's own GitHub CLI on This computer", () => {
     expect(text.children).toHaveLength(0);
   });
 
-  it("a sign-in of theirs that GitHub refuses (401) shows as such, and OpenMausBot's own sign-in may then start", async () => {
+  it("a sign-in of theirs that GitHub refuses (401) shows as such, and Naav's own sign-in may then start", async () => {
     const fake = setup();
     fake.set.personal = "/usr/local/bin/gh";
     fake.set.version = [2, 40, 1];
@@ -339,7 +339,7 @@ describe("a pasted token, sign out, and whose sign-in is whose", () => {
     return Response.json({ login }, { headers: { "x-oauth-scopes": "" } });
   }) as unknown as typeof fetch;
 
-  it("keeps a pasted token in the Vault, never in an answer, and replaces OpenMausBot's own gh sign-in", async () => {
+  it("keeps a pasted token in the Vault, never in an answer, and replaces Naav's own gh sign-in", async () => {
     const fake = setup({ fetchImpl: github("octo-fixture") });
     const child = await showCode(fake);
     child.approve();

@@ -57,7 +57,7 @@ describe("which of a Claude turn's mounts answer from their last answers", () =>
     agents: { command: "/node", args: [SPAWNED_PROXIES.agents], env: {} }, browser: { command: "/node", args: [SPAWNED_PROXIES.harnessMcp, "browser"], env: {} },
   });
 
-  it("the slow ones behind OpenMausBot's proxies; never OpenMausBot's own servers, a member's own apps, a URL server or one mounted without a proxy", () => {
+  it("the slow ones behind Naav's proxies; never Naav's own servers, a member's own apps, a URL server or one mounted without a proxy", () => {
     const servers: Record<string, any> = mounts();
     withListCaches(servers, turn, ["mine", "raw", "remote"], "/data");
     const cached = Object.keys(servers).filter((name) => servers[name].env?.[LIST_CACHE_ENV]);

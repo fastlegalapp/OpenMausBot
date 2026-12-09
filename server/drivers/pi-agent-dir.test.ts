@@ -14,7 +14,7 @@ const same = (a: string, b: string) => {
   return x.ino === y.ino && x.dev === y.dev;
 };
 
-describe("MausBot's own Pi agent folder", () => {
+describe("Naav's own Pi agent folder", () => {
   let root: string, home: string, dataDir: string, person: string;
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), "omb-pi-agent-dir-"));
@@ -52,7 +52,7 @@ describe("MausBot's own Pi agent folder", () => {
     expect(ownPiAgentDir(env(), "pi-2", dataDir, false)).not.toBe(own);
   });
 
-  it("points the environment at it, and leaves it alone on a Team Cloud or when the person's folder is MausBot's already", () => {
+  it("points the environment at it, and leaves it alone on a Team Cloud or when the person's folder is Naav's already", () => {
     const pointed = withOwnPiAgentDir(env(), "pi-1", dataDir, false);
     expect(piAgentDir(pointed)).toBe(pointed.PI_CODING_AGENT_DIR);
     expect(pointed.PI_CODING_AGENT_DIR!.startsWith(dataDir)).toBe(true);
@@ -71,7 +71,7 @@ describe("MausBot's own Pi agent folder", () => {
     expect(existsSync(join(own, "AGENTS.md"))).toBe(false);
   });
 
-  it("keeps MausBot's local models out of the person's models.json, and picks up the person's later changes", () => {
+  it("keeps Naav's local models out of the person's models.json, and picks up the person's later changes", () => {
     const pointed = withOwnPiAgentDir(env(), "pi-1", dataDir, false);
     const own = pointed.PI_CODING_AGENT_DIR!;
     ensurePiInjectModel(encodeInjectId("omlx", "MiniMax-M3-4bit"), pointed);

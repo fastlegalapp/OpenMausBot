@@ -152,7 +152,7 @@ describe("all places", () => {
     expect(rows().filter((id) => id === "mausbot")).toHaveLength(1);
   });
 
-  it("keeps this computer's own MausBot as Simple's tile, not a row of its group", async () => {
+  it("keeps this computer's own Naav as Simple's tile, not a row of its group", async () => {
     await shows(said([computer, cloud()]));
     expect(q('[data-sidebar-section-id] [data-sidebar-bot-row="mausbot"]')).toBeNull();
     expect(rows()).toContain("mausbot");
@@ -301,10 +301,10 @@ describe("one place chosen in the pill", () => {
   it("is this computer's list as it is with one place", async () => {
     mode.advanced = true;
     await shows(said([computer, cloud()]));
-    expect(q('[data-place-group="computer"] ~ * [data-sidebar-bot-row="mausbot"], [data-place-group="computer"] ~ [data-sidebar-bot-row="mausbot"]'), "all places: its MausBot is a row under its header").not.toBeNull();
+    expect(q('[data-place-group="computer"] ~ * [data-sidebar-bot-row="mausbot"], [data-place-group="computer"] ~ [data-sidebar-bot-row="mausbot"]'), "all places: its Naav is a row under its header").not.toBeNull();
     await choose("computer");
     expect(q("[data-place-header]")).toBeNull();
-    expect(q('[data-place-filter-row] ~ * [data-sidebar-bot-row="mausbot"]'), "its MausBot is where it always was, above the list").toBeNull();
+    expect(q('[data-place-filter-row] ~ * [data-sidebar-bot-row="mausbot"]'), "its Naav is where it always was, above the list").toBeNull();
     expect(rows().filter((id) => id !== "mausbot")).toEqual(["git", "ledger"]);
     expect(q('[data-section="Finance"] span.truncate')?.className).toContain("text-[15px]");
   });

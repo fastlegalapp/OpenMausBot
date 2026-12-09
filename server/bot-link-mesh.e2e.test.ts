@@ -54,7 +54,7 @@ async function bootCloud() {
   child.stderr?.on("data", (chunk) => { log += chunk; });
   await until(async () => { if (child.exitCode !== null) throw new Error(`the Cloud stand-in exited:\n${log}`); try { return (await fetch(`${base}/api/health`)).ok; } catch { return false; } }, "the Cloud stand-in starts", hostTimeout(30_000));
   const edge = { host: HOST, "x-forwarded-for": "203.0.113.9", "x-forwarded-proto": "https" };
-  const body = JSON.stringify({ label: "OpenMausBot app (Cloud)", ttlSeconds: 300 });
+  const body = JSON.stringify({ label: "Naav app (Cloud)", ttlSeconds: 300 });
   const timestamp = String(Math.floor(Date.now() / 1000)), nonce = randomBytes(16).toString("base64url");
   const granted = await (await fetch(`${base}/api/cloud/pairing`, { method: "POST", headers: { ...edge, "content-type": "application/json", "x-omb-cloud-timestamp": timestamp, "x-omb-cloud-nonce": nonce,
     "x-omb-cloud-signature": `v1=${cloudPairingSignature(secret, timestamp, nonce, body)}` }, body })).json() as { code: string };
@@ -89,7 +89,7 @@ beforeAll(async () => {
   const url = boxFixture.info.url;
   // `openmausbot pair` on that server, then the link opened in the owner's app: a session of the admin scope.
   const opened = await (await fetch(`${url}/api/auth/pairing`, { method: "POST", headers: { "content-type": "application/json", origin: url }, body: JSON.stringify({ label: "My desktop" }) })).json() as { code: string };
-  const owner = ((await (await fetch(`${url}/api/auth/pair`, { method: "POST", headers: { "content-type": "application/json", origin: url }, body: JSON.stringify({ code: opened.code, label: "OpenMausBot app" }) })).json()) as { token: string }).token;
+  const owner = ((await (await fetch(`${url}/api/auth/pair`, { method: "POST", headers: { "content-type": "application/json", origin: url }, body: JSON.stringify({ code: opened.code, label: "Naav app" }) })).json()) as { token: string }).token;
   box = { url, dataDir: boxFixture.info.dataDir, owner, plans: {} };
   cloud = await bootCloud();
 }, hostTimeout(180_000));

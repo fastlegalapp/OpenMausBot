@@ -148,7 +148,7 @@ describe("sharing out a session's budget", () => {
     expect(over).toMatchObject({ fits: false, shares: [10_000 + TOOL_KEEP_HEADROOM] });
   });
 
-  it("sets OpenMausBot's own servers' shares in OMB_TOOL_SCHEMA_PROFILE, any earlier profile replaced, and leaves the person's servers alone", () => {
+  it("sets Naav's own servers' shares in OMB_TOOL_SCHEMA_PROFILE, any earlier profile replaced, and leaves the person's servers alone", () => {
     const servers = [agentsServer({ ...CHIEF, [TOOL_SCHEMA_PROFILE_ENV]: "gemini" }), harnessServer("browser"), harnessServer("data"), notes];
     const shared = withSessionToolShares(servers, ANTIGRAVITY_CLI_TOOL_BUDGET);
     expect(shared[3]).toBe(notes);
@@ -217,7 +217,7 @@ describe("on Antigravity, beside the Gemini engines' schema profile", () => {
     expect((built[3] as { args: string[] }).args[0]).toBe(SPAWNED_PROXIES.mcpGate);
   });
 
-  it("the native CLI: one trim of OpenMausBot's own servers, the session's shares in place of gemini, and the person's gate given the rest", () => {
+  it("the native CLI: one trim of Naav's own servers, the session's shares in place of gemini, and the person's gate given the rest", () => {
     const logged: string[] = [];
     const sent = acpSessionMcpServers(built, "advertised", nativeCli, () => true, antigravityCliToolBudget);
     // The gate has no record yet: it is set aside what the own lists leave at their shortest.

@@ -867,7 +867,7 @@ describe("loopback trust: owner on one person's machine, service on a shared wor
     expect(check("GET", "/api/health/engines", { trust: "service", headers: { "x-forwarded-for": "203.0.113.9" } }).auth).toBeNull();
   });
 
-  it("passes the MausBot connector's licence-state read on a service-trust server to its route, which checks the digest, and nothing else", () => {
+  it("passes the Naav connector's licence-state read on a service-trust server to its route, which checks the digest, and nothing else", () => {
     const proof = "ab".repeat(32);
     const headers = { "x-openmausbot-licence-proof": proof };
     expect(check("GET", "/api/license", { trust: "service", headers }).auth).toEqual({ kind: "loopback", scopes: ["client"], trust: "service" });
