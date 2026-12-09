@@ -1,4 +1,4 @@
-import { AudioLines, Blocks, CalendarClock, Fingerprint, Image, LockKeyhole, Phone, Search, Server, Zap, type LucideIcon } from "lucide-react";
+import { AudioLines, Blocks, CalendarClock, Fingerprint, Image, LockKeyhole, Phone, Sailboat, Search, Server, Zap, type LucideIcon } from "lucide-react";
 import { BoatMark } from "../BoatMark";
 import type { AppSettingsSection, ConfigStatus } from "@/state/store";
 import type { SavedKey } from "@/state/config-status";
@@ -8,6 +8,7 @@ import type { LocaleKey } from "@/locales";
 import { reportModelgoOffer } from "@/lib/modelgo-offer";
 import type { ProviderIconPreset } from "../../../shared/provider-icon";
 import { MODELGO_URL } from "../../../shared/modelgo";
+import { NAAV_KEY_SHAPE, NAAV_KEYS_URL } from "../../../shared/naav";
 
 export type KeySectionId = "ai" | "servers" | "voice" | "computers" | "apps" | "helpers";
 
@@ -171,12 +172,12 @@ export const KEY_CATALOG: readonly KeyEntry[] = [
   { id: "chatterbox", section: "voice", labelKey: "voice.chatterboxServer", purposeKey: "voice.chatterboxHelp", name: "Chatterbox", env: [],
     words: ["chatterbox", "voice", "tts", "speech", "base url", "server", "address", "local"], mark: { icon: AudioLines }, kind: "panel",
     status: (config) => ({ configured: Boolean(config.tts?.baseUrl?.trim()) }) },
-  { id: "box", section: "computers", labelKey: "keys.boat.label", purposeKey: "keys.purpose.box", name: "boat.dev", env: ["BOX_TOKEN", "OMB_BOAT_SIGN_IN"],
-    words: ["boat", "box", "cloud desktop", "cloud computer", "computer", "sandbox", "sign in"], mark: { icon: BoatMark }, kind: "key",
+  { id: "box", section: "computers", labelKey: "keys.boat.label", purposeKey: "keys.purpose.box", name: "Naav", env: ["BOX_TOKEN", "OMB_BOAT_SIGN_IN"],
+    words: ["naav", "boat", "box", "cloud desktop", "cloud computer", "computer", "sandbox", "sign in"], mark: { icon: Sailboat }, kind: "key",
     target: { patch: (value) => ({ box: { token: value } }), slot: "boxToken", verifiedOnSave: true,
       // The row's field is the pasted key's: a "Sign in with Boat" connection alone is not a saved key.
       saved: (config) => ({ ...flag(config.box?.included || config.box?.keySaved === false ? undefined : config.box), ...(config.box?.included ? { included: true } : {}) }),
-      placeholder: "boat_…", href: "https://docs.boat.dev/api-keys", analytics: "boat", shape: /^(boat|box)_/, warningKey: "keys.boat.warning" } },
+      placeholder: "nv_live_…", href: NAAV_KEYS_URL, analytics: "boat", shape: NAAV_KEY_SHAPE, warningKey: "keys.boat.warning" } },
   { id: "vps", section: "computers", labelKey: "keys.vps.ownServer", purposeKey: "keys.purpose.vps", name: "VPS", env: [],
     words: ["vps", "ssh", "server", "self-hosted", "computer", "docker"], mark: { icon: Server }, kind: "panel",
     status: (config) => ({ configured: config.vps?.configured === true }) },

@@ -7,9 +7,11 @@
 //   OMB_CLOUD_HOSTING_URL + OMB_CLOUD_HOSTING_TOKEN  the app hosting relay, ending in /api/cloud/services/hosting/v1
 // The person's own key always wins and is resolved per request; an included token goes only to its relay and is never
 // written to config.json or reported to a client.
+import { NAAV_BOAT_API } from "../shared/naav.ts";
 import { JEV_DEFAULT_BASE_URL } from "./decider/jev.ts";
 
-export const BOAT_API_DEFAULT = "https://boat.dev/api/v1";
+export const BOAT_API_DEFAULT = NAAV_BOAT_API;
+export const BOAT_DEV_API = "https://boat.dev/api/v1";
 export const ELEVENLABS_API_DEFAULT = "https://api.elevenlabs.io/v1";
 /** Must also be on WORKSPACE_CREDENTIAL_ENV. */
 export const INCLUDED_TOKEN_ENV = ["OMB_CLOUD_BOAT_TOKEN", "OMB_CLOUD_VOICE_TOKEN", "OMB_CLOUD_DECIDER_TOKEN", "OMB_CLOUD_AI_TOKEN", "OMB_CLOUD_X_TOKEN", "OMB_CLOUD_HOSTING_TOKEN"] as const;

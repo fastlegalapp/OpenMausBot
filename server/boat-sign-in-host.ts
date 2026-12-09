@@ -11,10 +11,20 @@ import { BOAT_SIGN_IN_CALLBACK_PATH, BOAT_SIGN_IN_PORTS, BoatSignIn } from "./bo
 import { createBoatSignInStore, type BoatSignInStoreRequest } from "./boat-sign-in-store.ts";
 import { setBoatSignIn } from "./boat-sign-in-use.ts";
 import type { AppConfig } from "./config.ts";
-import { boatProviderApi } from "./included-services.ts";
+import { BOAT_DEV_API, boatProviderApi } from "./included-services.ts";
 import { fromPairedDevice, type RequestAuth } from "./request-auth.ts";
 import { PASS, type RouteHandler } from "./routes/table.ts";
 
+
+/** Boat's OAuth sign-in reaches only boat.dev (or a loopback stand-in); Naav and other providers take a pasted key. */
+function signInProvider(api: string): boolean {
+  try {
+    const url = new URL(api);
+    return url.origin === new URL(BOAT_DEV_API).origin || (url.protocol === "http:" && ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname));
+  } catch {
+    return false;
+  }
+}
 export interface BoatSignInHostDeps {
   /** The desktop app started this server (OMB_DESKTOP_PARENT). */
   desktop: boolean;
@@ -59,7 +69,7 @@ const localOwner = (req: IncomingMessage, auth: RequestAuth): boolean =>
   auth.kind === "loopback" && auth.trust !== "service" && !fromPairedDevice(req, auth);
 
 export function createBoatSignInHost(deps: BoatSignInHostDeps): BoatSignInHost {
-  const enabled = deps.desktop && !deps.hosted && BOAT_SIGN_IN_PORTS.includes(deps.port);
+  const enabled = deps.desktop && !deps.hosted && BOAT_SIGN_IN_PORTS.includes(deps.port) && signInProvider(boatProviderApi());
   const store = createBoatSignInStore({ dataDir: deps.dataDir, post: deps.post, ...(deps.env ? { env: deps.env } : {}) });
   const keySaved = () => Boolean(deps.cfg.box?.token?.trim());
   const inUse = (): AppConfig | null => (boat.boatConfigured(deps.cfg) ? { box: { ...deps.cfg.box } } : null);

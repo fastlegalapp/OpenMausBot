@@ -4,6 +4,7 @@
 // state change and the dedicated IP across archive/resume, so never persist either.
 import { createHash } from "node:crypto";
 
+import { NAAV_KEY_SHAPE } from "../shared/naav.ts";
 import { DATA_DIR, type AppConfig } from "./config.ts";
 import { loadEnvironmentId } from "./environment.ts";
 import { boatCredential, boatProviderApi, type ServiceCredential } from "./included-services.ts";
@@ -895,17 +896,16 @@ export async function verifyToken(token: string): Promise<{ ok: true } | { ok: f
     });
     if (res.ok) return { ok: true };
     if (res.status === 401 || res.status === 403) {
-      // Boat API keys are prefixed boat_ (box_ before v1).
       return {
         ok: false, rejected: true,
-        message: /^(boat|box)_/.test(token)
-          ? "boat.dev rejected that key — it may have been revoked or expired. Copy a fresh one from your boat.dev account."
-          : "That doesn't look like a Boat API key: they start with boat_ (older ones with box_). Copy the API key from your boat.dev account (an account or session token won't work here).",
+        message: NAAV_KEY_SHAPE.test(token)
+          ? "Naav rejected that key — it may have been revoked. Create a fresh one under API keys in your Naav dashboard."
+          : "That doesn't look like a Naav API key: they start with nv_live_. Create one under API keys in your Naav dashboard.",
       };
     }
-    return { ok: false, message: `boat.dev returned ${res.status} for that token — try again in a moment.` };
+    return { ok: false, message: `Naav returned ${res.status} for that key — try again in a moment.` };
   } catch {
-    return { ok: false, message: "Couldn't reach boat.dev to check that token — check your connection and retry." };
+    return { ok: false, message: "Couldn't reach Naav to check that key — check your connection and retry." };
   }
 }
 

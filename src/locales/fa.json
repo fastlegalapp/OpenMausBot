@@ -595,7 +595,7 @@
   "cloudIntro.routines": "روتین‌ها شبانه‌روز سر وقت اجرا می‌شوند",
   "cloudIntro.phone": "از گوشی خود به ربات‌هایتان دسترسی داشته باشید، حتی با کامپیوتر خاموش",
   "cloudIntro.credit": "{credit} اعتبار Claude برای شروع",
-  "cloudIntro.included": "صدا و دسکتاپ‌های ابری توسط Boat شامل می‌شود",
+  "cloudIntro.included": "صدا و دسکتاپ‌های ابری توسط Naav شامل می‌شود",
   "cloudIntro.price": "سپس از {price}/ماه + مالیات. هر زمان لغو کنید.",
   "cloudIntro.start": "شروع دوره آزمایشی رایگان",
   "cloudIntro.howTo": "نشانم بده چطور",

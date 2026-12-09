@@ -173,17 +173,18 @@ describe("included Boat computers", () => {
     expect(requests).toEqual([{ method: "GET", path: "/boat/api/v1/sandboxes", auth: "Bearer box_new" }]);
   });
 
-  it("tells a revoked Boat key (boat_, or box_ from before v1) from something that is no Boat key", async () => {
+  it("tells a revoked provider key (nv_live_, boat_, or box_ from before v1) from something that is no provider key", async () => {
     rejectCredentials = true;
-    const revoked = { ok: false, rejected: true, message: "boat.dev rejected that key — it may have been revoked or expired. Copy a fresh one from your boat.dev account." };
+    const revoked = { ok: false, rejected: true, message: "Naav rejected that key — it may have been revoked. Create a fresh one under API keys in your Naav dashboard." };
+    expect(await boat.verifyToken("nv_live_revoked")).toEqual(revoked);
     expect(await boat.verifyToken("boat_revoked")).toEqual(revoked);
     expect(await boat.verifyToken("box_revoked")).toEqual(revoked);
-    expect(await boat.verifyToken("sk-ant-not-a-boat-key")).toEqual({ ok: false, rejected: true, message: expect.stringMatching(/^That doesn't look like a Boat API key: they start with boat_/) });
+    expect(await boat.verifyToken("sk-ant-not-a-boat-key")).toEqual({ ok: false, rejected: true, message: expect.stringMatching(/^That doesn't look like a Naav API key: they start with nv_live_/) });
   });
 
-  it("does not call a key rejected when boat.dev could not check it", async () => {
+  it("does not call a key rejected when the provider could not check it", async () => {
     serverError = true;
-    expect(await boat.verifyToken("boat_maybe")).toEqual({ ok: false, message: "boat.dev returned 500 for that token — try again in a moment." });
+    expect(await boat.verifyToken("boat_maybe")).toEqual({ ok: false, message: "Naav returned 500 for that key — try again in a moment." });
   });
 
   it("lists the computers with the included wording when the relay rejects its token", async () => {

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { jevEndpoint } from "./decider/jev.ts";
+import { NAAV_BOAT_API } from "../shared/naav.ts";
 import { applyIncludedXMessage, boatCredential, deciderCredential, researchCredential, trialCreditCredential, voiceCredential, xCredential, xResearchStatus } from "./included-services.ts";
 
 const RELAY_BOAT = "https://cloud.example.test/api/cloud/services/boat/api/box/v1";
@@ -22,8 +23,8 @@ describe("Boat credential", () => {
     expect(boatCredential("", cloud)).toEqual({ token: "box_omb_included", api: RELAY_BOAT, included: true });
   });
 
-  it("uses the person's own key, sent only to Boat, whenever there is one", () => {
-    expect(boatCredential("box_own", cloud)).toEqual({ token: "box_own", api: "https://boat.dev/api/v1", included: false });
+  it("uses the person's own key, sent only to the provider (Naav by default), whenever there is one", () => {
+    expect(boatCredential("box_own", cloud)).toEqual({ token: "box_own", api: NAAV_BOAT_API, included: false });
     // OMB_BOAT_API points own keys at a stub for dev and tests.
     expect(boatCredential("box_own", { ...cloud, OMB_BOAT_API: "http://127.0.0.1:9/api/v1" }))
       .toEqual({ token: "box_own", api: "http://127.0.0.1:9/api/v1", included: false });
