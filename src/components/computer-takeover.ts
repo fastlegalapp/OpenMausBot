@@ -52,10 +52,12 @@ function releaseWhenClosed(tab: Window, release: () => void): void {
 /** A provider-hosted desktop (a Boat) ships its own viewer, so it opens in the app's viewer window or its own tab. It
  * always takes the conversation's computer first, as a hold shown on the bot may sit on another computer. A stuck join
  * gives the computer back instead of leaving the bot waiting. */
-export async function openProviderDesktop({ botId, title, request, join, current }: {
+export async function openProviderDesktop({ botId, title, request, join, current, embed }: {
   botId: string;
   title: string;
   request: Request;
+  /** Shows a viewer link in the panel itself instead of a tab or window; returns false for links it cannot frame. */
+  embed?: { accepts: (url: string) => boolean; show: (url: string, release: () => void) => void };
   /** Gets the viewer link; a Local VM's join names the lease its take owns, null while another view holds the computer. */
   join: (signal: AbortSignal, controlLeaseId: string | null) => Promise<{ joinUrl?: unknown }>;
   /** Still the conversation and computer the person asked for. */
@@ -64,7 +66,7 @@ export async function openProviderDesktop({ botId, title, request, join, current
   const lease = newLeaseId();
   // Plain web opens its blank tab synchronously, inside the user gesture; the packaged app uses the Electron viewer window.
   let fallbackTab: Window | null = null;
-  if (!window.ogb?.desktopViewer && !window.ogb?.openExternal) {
+  if (!embed && !window.ogb?.desktopViewer && !window.ogb?.openExternal) {
     fallbackTab = window.open("", "_blank");
     if (fallbackTab) fallbackTab.opener = null;
   }
@@ -81,7 +83,18 @@ export async function openProviderDesktop({ botId, title, request, join, current
     const viewerUrl = typeof joinUrl === "string" && joinUrl ? new URL(joinUrl, location.href).toString() : null;
     if (!current()) throw changed();
     if (!viewerUrl) throw new LocalizedPanelError("computer.err.noDesktopLink");
-    if (window.ogb?.desktopViewer) {
+    const framed = embed ? safeHttpUrl(viewerUrl) : null;
+    if (embed && framed && embed.accepts(framed)) {
+      let released = false;
+      embed.show(framed, () => {
+        if (released) return;
+        released = true;
+        if (mine) { forgetViewerLease(botId, mine); void request("release", mine).catch(() => {}); }
+      });
+    } else if (embed && !window.ogb?.desktopViewer && !window.ogb?.openExternal) {
+      // A link the panel cannot frame, on plain web: a tab opened now is past the click, so a blocker may stop it.
+      if (!window.open(viewerUrl, "_blank", "noopener")) throw new LocalizedPanelError("computer.err.popupBlocked");
+    } else if (window.ogb?.desktopViewer) {
       if (!(await window.ogb.desktopViewer.open(viewerUrl, title, botId))) throw new LocalizedPanelError("computer.err.openDesktop");
     } else if (fallbackTab) {
       const safe = safeHttpUrl(viewerUrl);

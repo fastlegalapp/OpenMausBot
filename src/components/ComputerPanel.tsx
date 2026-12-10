@@ -36,7 +36,7 @@ import { browserAvailable, browserUnavailableReason, builtInBrowserEnabled, usbP
 import { parseComputerHelp, transitionComputerControlLease, type ComputerControlAction } from "@/lib/computer-control";
 import { openProviderDesktop, useComputerTakeover } from "./computer-takeover";
 import { SignInBanner } from "./SignInRequestCard";
-import { FullScreenButton } from "./FullScreenButton"; import { LocalScreenPreview } from "./LocalScreenPreview";
+import { FullScreenButton } from "./FullScreenButton"; import { EmbeddedDesktop, naavFramable } from "./EmbeddedDesktop"; import { LocalScreenPreview } from "./LocalScreenPreview";
 import { LinuxLocalControl } from "./LinuxLocalControl";
 import { MacLocalControl } from "./MacLocalControl"; import { WindowsLocalControl } from "./WindowsLocalControl";
 import { LocalComputerAutoWarning } from "./LocalComputerAutoWarning";
@@ -141,6 +141,19 @@ export function ComputerPanel({
   const viewerConnectionKey = `${bot.id}:${bot.threadId}:${bot.computer}:${bot.cloudBackend ?? "box"}`;
   const viewerConnection = useRef(viewerConnectionKey);
   viewerConnection.current = viewerConnectionKey;
+  // A cloud computer's desktop shown in the panel itself (Naav links); its release gives control back.
+  const [embedded, setEmbedded] = useState<{ url: string; key: string; release: () => void } | null>(null);
+  const embeddedRef = useRef(embedded);
+  embeddedRef.current = embedded;
+  const closeEmbedded = useCallback(() => {
+    embeddedRef.current?.release();
+    setEmbedded(null);
+  }, []);
+  // Another bot, conversation or computer, or leaving the panel, ends the embedded session and hands control back.
+  useEffect(() => {
+    if (embedded && embedded.key !== viewerConnectionKey) closeEmbedded();
+  }, [embedded, viewerConnectionKey, closeEmbedded]);
+  useEffect(() => () => embeddedRef.current?.release(), []);
   const desktopJoin = useRef<AbortController | null>(null);
   useEffect(() => () => desktopJoin.current?.abort(), [viewerConnectionKey]);
   const placeLive = Boolean(bot.busy);
@@ -878,6 +891,14 @@ export function ComputerPanel({
     try {
       await openProviderDesktop({
         botId: bot.id, title: t("computer.viewerTitle", { name: bot.name }), request: requestControl,
+        embed: {
+          accepts: naavFramable,
+          show: (url, release) => {
+            if (!ownsConnection()) return release();
+            embeddedRef.current?.release();
+            setEmbedded({ url, key: viewerConnectionKey, release });
+          },
+        },
         join: (signal) => api(threadPath("computer/join"), { method: "POST", signal: AbortSignal.any([controller.signal, signal]) }),
         current: ownsConnection,
       });
@@ -894,7 +915,7 @@ export function ComputerPanel({
 
   const takeBlocked = pending === "join" || (phase === "vm" && !liveTarget);
   const takeControl = async (expand = false) => {
-    if (!liveTarget) return cloudPreviewReady ? openDesktop() : undefined;
+    if (!liveTarget) return embedded ? undefined : cloudPreviewReady ? openDesktop() : undefined;
     if (takeover.here) return takeover.setExpanded(expand || takeover.expanded);
     setControlPending(true);
     setError(null);
@@ -1296,15 +1317,17 @@ export function ComputerPanel({
             <span>{advanced && t("computer.screenOf", { name: bot.name })}</span>
             {currentTeamComputer && <span className="text-[11px]">{autoView.short}</span>}
             {phase === "local" && <span className="text-[11px]">{t("computer.badge.local")}</span>}
-            {liveHere && <span className="flex items-center gap-1.5 text-[11px] font-medium text-ink"><span className="size-1.5 rounded-full bg-success" />{t("computer.inControl")}</span>}
+            {(liveHere || embedded) && <span className="flex items-center gap-1.5 text-[11px] font-medium text-ink"><span className="size-1.5 rounded-full bg-success" />{t("computer.inControl")}</span>}
             {phase === "vm" && !liveHere && <span className="text-[11px]">{t("vm.dest.vm")}</span>}
             {(phase === "show-ready-boat" || phase === "show-sleeping-boat" || phase === "show-pending-boat") && (
               <span className="text-[11px]">{t("computer.badge.autoBoat")}</span>
             )}
             {computerStatusCurrent && bot.computer === "cloud" && cloudBackend === "vps" && (phase === "ready" || phase === "starting") && !liveHere && <span className="text-[11px]">{t("computer.badge.vps")}</span>}
         </div>
-        <div className={cn("relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl bg-card", liveHere && "ring-2 ring-accent")}>
-          {liveHere && liveTarget ? (
+        <div className={cn("relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl bg-card", (liveHere || embedded) && "ring-2 ring-accent")}>
+          {embedded ? (
+            <EmbeddedDesktop url={embedded.url} name={bot.name} onHandBack={closeEmbedded} />
+          ) : liveHere && liveTarget ? (
             <Suspense fallback={<Loader2 size={18} className="animate-spin text-ink-secondary" />}>
               <LiveDesktop
                 target={liveTarget} threadId={bot.threadId} name={bot.name} poster={frameSrc} botId={bot.id}
